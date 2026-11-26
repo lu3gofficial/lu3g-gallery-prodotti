@@ -1,6 +1,6 @@
 # LU3G Gallery Prodotti
 
-Widget Elementor (categoria **LU3G**) che mostra una gallery animata con le immagini di un campo **Gallery di JetEngine**: griglia, masonry, carosello o immagine principale con miniature. Funziona nei template single, nei Listing Grid di JetEngine (anche con load more e JetSmartFilters), nei popup e nell'anteprima live dell'editor.
+Widget Elementor **Gallery Prodotti LU3G** (categoria **LU3G**) che mostra una gallery animata con le immagini di un campo **Gallery di JetEngine**: griglia, masonry, carosello o immagine principale con miniature. Funziona nei template single, nei Listing Grid di JetEngine (anche con load more e JetSmartFilters), nei popup e nell'anteprima live dell'editor.
 
 Richiede **Elementor** (3.5 o successivo) e **JetEngine**: se ne manca uno compare un avviso in bacheca e il plugin non carica nulla.
 

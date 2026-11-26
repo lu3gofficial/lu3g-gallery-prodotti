@@ -36,7 +36,7 @@ class LU3G_GP_Gallery_Widget extends Widget_Base {
 	}
 
 	public function get_title() {
-		return esc_html__( 'Gallery Prodotti', 'lu3g-gallery-prodotti' );
+		return esc_html__( 'Gallery Prodotti LU3G', 'lu3g-gallery-prodotti' );
 	}
 
 	public function get_icon() {
@@ -1221,10 +1221,10 @@ class LU3G_GP_Gallery_Widget extends Widget_Base {
 			return;
 		}
 		if ( 'no_field' === $res['state'] ) {
-			$msg = esc_html__( 'Gallery Prodotti: scegli il campo Gallery di JetEngine (Contenuto → Sorgente).', 'lu3g-gallery-prodotti' );
+			$msg = esc_html__( 'Gallery Prodotti LU3G: scegli il campo Gallery di JetEngine (Contenuto → Sorgente).', 'lu3g-gallery-prodotti' );
 		} else {
 			/* translators: %s: nome del campo */
-			$msg = sprintf( esc_html__( 'Gallery Prodotti: il campo "%s" è vuoto per questo contenuto.', 'lu3g-gallery-prodotti' ), esc_html( $res['field'] ) );
+			$msg = sprintf( esc_html__( 'Gallery Prodotti LU3G: il campo "%s" è vuoto per questo contenuto.', 'lu3g-gallery-prodotti' ), esc_html( $res['field'] ) );
 			if ( 'hide' === ( $s['empty_behavior'] ?? 'hide' ) ) {
 				$msg .= ' ' . esc_html__( 'Sul sito il widget non si vedrà.', 'lu3g-gallery-prodotti' );
 			}

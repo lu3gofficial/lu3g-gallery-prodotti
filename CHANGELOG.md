@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.0.2
+- In Elementor il widget si chiama "Gallery Prodotti LU3G" (prima "Gallery Prodotti"). I widget già inseriti restano dove sono: cambia solo il nome mostrato.
+
 ## 1.0.1
 - Corretto: su mobile, dentro i contenitori Elementor in colonna con "a capo", il widget veniva misurato più basso della gallery e le foto finivano sopra gli elementi sotto (visto su nozzedafavolamilano.it). Causa: `container-type: inline-size` sul contenitore; tolto, le righe della griglia "due righe / due colonne" ora le calcola il JS.
 - Immagine principale + miniature, riquadro fisso con foto intera: lo spazio ai lati di una foto 9:16 è di serie la foto stessa sfocata (prima: colore di sfondo), più piena. Il colore resta tra le opzioni.

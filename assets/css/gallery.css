@@ -12,9 +12,14 @@
 
 /* ------------------------------------------------------------------ Base */
 
+/*
+ * Niente container-type qui (1.0.1): con il contenimento orizzontale la larghezza "intrinseca" della gallery è zero
+ * e nei contenitori Elementor in colonna con "a capo" il widget veniva misurato basso (le foto finivano sopra gli
+ * elementi sotto, visto su mobile). Le righe della griglia "due righe / due colonne" le calcola il JS (--gp-row).
+ */
 .lu3g-gp {
 	position: relative;
-	container-type: inline-size; /* serve alle righe della griglia "due righe / due colonne" (unità cqw) */
+	min-width: 0;
 }
 
 .lu3g-gp__item {
@@ -82,9 +87,9 @@ a.lu3g-gp__media:focus-visible {
 }
 
 /*
- * "Verticali su due righe, orizzontali su due colonne": righe alte quanto una colonna (cqw = larghezza del
- * contenitore), le 9:16 occupano due righe, le 16:9 due colonne; grid-auto-flow: dense riempie i buchi.
- * Senza unità cqw (browser vecchi) restano celle a proporzione fissa.
+ * "Verticali su due righe, orizzontali su due colonne": righe alte quanto una colonna (--gp-row, calcolata dal JS
+ * dalla larghezza della griglia), le 9:16 occupano due righe, le 16:9 due colonne; grid-auto-flow: dense riempie i
+ * buchi. Prima del JS (o senza) restano celle a proporzione fissa: 1:1, 2:1, 1:2.
  */
 .lu3g-gp--mix-span .lu3g-gp__grid {
 	grid-auto-flow: dense;
@@ -110,30 +115,29 @@ a.lu3g-gp__media:focus-visible {
 	grid-row: span 2;
 }
 
-@supports (width: 1cqw) {
-	.lu3g-gp--mix-span .lu3g-gp__grid {
-		grid-auto-rows: calc((100cqw - (var(--gp-cols, 3) - 1) * var(--gp-gap, 12px)) / var(--gp-cols, 3));
-	}
+.lu3g-gp--mix-span.has-rows .lu3g-gp__grid {
+	grid-auto-rows: var(--gp-row);
+}
 
-	.lu3g-gp--mix-span .lu3g-gp__item {
-		display: flex;
-		flex-direction: column;
-	}
+.lu3g-gp--mix-span.has-rows .lu3g-gp__item {
+	display: flex;
+	flex-direction: column;
+}
 
-	.lu3g-gp--mix-span .lu3g-gp__item .lu3g-gp__media {
-		flex: 1 1 auto;
-		min-height: 0;
-		aspect-ratio: auto;
-	}
+.lu3g-gp--mix-span.has-rows .lu3g-gp__item .lu3g-gp__media {
+	flex: 1 1 auto;
+	min-height: 0;
+	aspect-ratio: auto;
+}
 
-	/* Una colonna sola: ogni foto con la sua proporzione. */
-	.lu3g-gp--mix-span.is-1col .lu3g-gp__grid {
-		grid-auto-rows: auto;
-	}
+/* Una colonna sola: ogni foto con la sua proporzione. */
+.lu3g-gp--mix-span.is-1col .lu3g-gp__grid {
+	grid-auto-rows: auto;
+}
 
-	.lu3g-gp--mix-span.is-1col .lu3g-gp__item .lu3g-gp__media {
-		aspect-ratio: var(--gp-r, 1);
-	}
+.lu3g-gp--mix-span.is-1col .lu3g-gp__item .lu3g-gp__media {
+	flex: none;
+	aspect-ratio: var(--gp-r, 1);
 }
 
 /* ------------------------------------------------------------------ Masonry */
@@ -211,7 +215,7 @@ a.lu3g-gp__media:focus-visible {
 .lu3g-gp--mix-height .lu3g-gp__media {
 	height: var(--gp-h, 420px);
 	aspect-ratio: var(--gp-r, 1);
-	max-width: 100cqw;
+	max-width: 100%;
 }
 
 /* Stessa proporzione: larghezza della slide data da Swiper (prima dell'avvio da --gp-spv). */
@@ -398,7 +402,7 @@ a.lu3g-gp__media:focus-visible {
 }
 
 .lu3g-gp__blur.is-active {
-	opacity: 0.55;
+	opacity: 0.9; /* quasi pieno: niente bande chiare ai lati delle foto verticali */
 }
 
 .lu3g-gp__count {

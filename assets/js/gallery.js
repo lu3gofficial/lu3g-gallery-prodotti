@@ -10,7 +10,8 @@
  * pagina non si toccano. Un'istanza si ferma (observer, Swiper, eventi) quando Elementor ridisegna il widget.
  *
  * Layout:
- * - griglia: con "due righe / due colonne" e una colonna sola si tolgono gli span (classe is-1col);
+ * - griglia: con "due righe / due colonne" calcola l'altezza delle righe (--gp-row) e con una colonna sola toglie
+ *   gli span (classe is-1col);
  * - masonry: ogni foto nella colonna più corta, calcolata dai rapporti noti (niente misure del DOM, niente salti);
  * - carosello: Swiper di Elementor (elementorFrontend.utils.swiper); senza Swiper resta uno scorrimento a mano;
  * - principale + miniature: cambio foto con dissolvenza, zoom o scorrimento, frecce, tastiera, swipe.
@@ -146,8 +147,17 @@
 		if ( ! root.classList.contains( 'lu3g-gp--mix-span' ) ) {
 			return;
 		}
+		var grid = root.querySelector( '.lu3g-gp__grid' );
+		// Altezza delle righe = larghezza di una colonna, ricalcolata a ogni cambio di larghezza.
 		this.relayout = function () {
-			root.classList.toggle( 'is-1col', cssNumber( root, '--gp-cols', 3 ) < 2 );
+			var cols = Math.max( 1, Math.round( cssNumber( root, '--gp-cols', 3 ) ) );
+			var gap = cssNumber( root, '--gp-gap', 12 );
+			var width = grid ? grid.getBoundingClientRect().width : 0;
+			root.classList.toggle( 'is-1col', cols < 2 );
+			if ( width > 0 ) {
+				root.style.setProperty( '--gp-row', ( ( width - gap * ( cols - 1 ) ) / cols ).toFixed( 2 ) + 'px' );
+				root.classList.add( 'has-rows' );
+			}
 		};
 		this.relayout();
 		this.observeResize( this.relayout );

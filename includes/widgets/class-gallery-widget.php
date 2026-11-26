@@ -474,10 +474,10 @@ class LU3G_GP_Gallery_Widget extends Widget_Base {
 			array(
 				'label'     => esc_html__( 'Spazio intorno alla foto', 'lu3g-gallery-prodotti' ),
 				'type'      => Controls_Manager::SELECT,
-				'default'   => 'color',
+				'default'   => 'blur',
 				'options'   => array(
+					'blur'  => esc_html__( 'La foto stessa, sfocata (niente bande ai lati)', 'lu3g-gallery-prodotti' ),
 					'color' => esc_html__( 'Colore di sfondo (tab Stile)', 'lu3g-gallery-prodotti' ),
-					'blur'  => esc_html__( 'La foto stessa, sfocata', 'lu3g-gallery-prodotti' ),
 				),
 				'condition' => array(
 					'layout'       => 'product',
@@ -1335,7 +1335,7 @@ class LU3G_GP_Gallery_Widget extends Widget_Base {
 		if ( 'product' === $layout ) {
 			$classes[] = 'lu3g-gp--thumbs-' . sanitize_html_class( $s['thumbs_position'] ?? 'bottom' );
 			$classes[] = 'lu3g-gp--tr-' . sanitize_html_class( $s['product_transition'] ?? 'fade' );
-			if ( 'frame' === $mix && 'blur' === ( $s['product_bg'] ?? 'color' ) ) {
+			if ( 'frame' === $mix && 'blur' === ( $s['product_bg'] ?? 'blur' ) ) {
 				$classes[] = 'lu3g-gp--bg-blur';
 			}
 		}
@@ -1449,7 +1449,7 @@ class LU3G_GP_Gallery_Widget extends Widget_Base {
 
 	private function render_product( array $images, array $s ) {
 		$count = count( $images );
-		$blur  = 'frame' === ( $s['product_mode'] ?? 'frame' ) && 'blur' === ( $s['product_bg'] ?? 'color' );
+		$blur  = 'frame' === ( $s['product_mode'] ?? 'frame' ) && 'blur' === ( $s['product_bg'] ?? 'blur' );
 		echo '<div class="lu3g-gp__product">';
 		printf( '<div class="lu3g-gp__stage" style="--gp-cur:%s">', esc_attr( (string) $images[0]['ratio'] ) );
 		foreach ( $images as $i => $img ) {

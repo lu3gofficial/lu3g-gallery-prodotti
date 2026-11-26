@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1
+- Corretto: su mobile, dentro i contenitori Elementor in colonna con "a capo", il widget veniva misurato più basso della gallery e le foto finivano sopra gli elementi sotto (visto su nozzedafavolamilano.it). Causa: `container-type: inline-size` sul contenitore; tolto, le righe della griglia "due righe / due colonne" ora le calcola il JS.
+- Immagine principale + miniature, riquadro fisso con foto intera: lo spazio ai lati di una foto 9:16 è di serie la foto stessa sfocata (prima: colore di sfondo), più piena. Il colore resta tra le opzioni.
+
 ## 1.0.0
 - Prima versione: widget Elementor "Gallery Prodotti" (categoria LU3G) con le immagini di un campo Gallery di JetEngine.
 - Sorgente: select con i campi Gallery di JetEngine (CPT, meta box, pagine opzioni) o nome scritto a mano; post corrente (anche nei Listing Grid), post per ID o pagina opzioni. Legge tutti i formati del campo (ID, URL, array id/url, serializzato, JSON). Campo vuoto: nascondi, immagine in evidenza o segnaposto nell'editor. Numero massimo, ordine casuale, escludi la prima.

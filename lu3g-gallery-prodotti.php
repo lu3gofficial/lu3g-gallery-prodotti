@@ -3,7 +3,7 @@
  * Plugin Name:       LU3G Gallery Prodotti
  * Plugin URI:        https://github.com/lu3gofficial/lu3g-gallery-prodotti
  * Description:       Widget Elementor che mostra una gallery animata dalle immagini di un campo Gallery di JetEngine: griglia, masonry, carosello o immagine principale con miniature, lightbox leggera, foto di formati diversi.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Requires Plugins:  elementor
@@ -21,7 +21,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'LU3G_GP_VERSION', '1.0.0' );
+define( 'LU3G_GP_VERSION', '1.0.1' );
 define( 'LU3G_GP_FILE', __FILE__ );
 define( 'LU3G_GP_PATH', plugin_dir_path( __FILE__ ) );
 define( 'LU3G_GP_URL', plugin_dir_url( __FILE__ ) );

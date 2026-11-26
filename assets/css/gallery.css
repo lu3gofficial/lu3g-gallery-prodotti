@@ -1,0 +1,695 @@
+/**
+ * LU3G Gallery Prodotti — layout, formati misti, hover e animazioni d'entrata.
+ *
+ * Le variabili (--gp-*) le scrive Elementor sul contenitore .lu3g-gp dai controlli del widget: qui non si dichiarano
+ * mai (le coprirebbero), i valori predefiniti stanno dentro var(--x, predefinito) dove si usano.
+ *
+ * Formati misti: ogni foto ha la classe is-landscape / is-portrait / is-square e il suo rapporto in --gp-r
+ * (larghezza / altezza, dal file originale). Ogni layout li usa a modo suo, vedi le sezioni sotto.
+ *
+ * Animazioni: solo transform e opacity, tutte dentro prefers-reduced-motion: no-preference.
+ */
+
+/* ------------------------------------------------------------------ Base */
+
+.lu3g-gp {
+	position: relative;
+	container-type: inline-size; /* serve alle righe della griglia "due righe / due colonne" (unità cqw) */
+}
+
+.lu3g-gp__item {
+	position: relative;
+	margin: 0;
+	min-width: 0;
+}
+
+.lu3g-gp__media {
+	position: relative;
+	display: block;
+	overflow: hidden;
+	border-radius: var(--gp-radius, 0);
+	color: inherit;
+	text-decoration: none;
+	-webkit-tap-highlight-color: transparent;
+}
+
+a.lu3g-gp__media {
+	cursor: zoom-in;
+}
+
+a.lu3g-gp__media:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 3px;
+}
+
+/* ".lu3g-gp .lu3g-gp__img" batte ".elementor img { height: auto }" di Elementor. */
+.lu3g-gp .lu3g-gp__img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	object-fit: cover;
+	object-position: var(--gp-pos, center center);
+	border-radius: 0;
+	box-shadow: none;
+}
+
+.lu3g-gp--fit-contain .lu3g-gp__media {
+	background: var(--gp-bg, #f4f2ee);
+}
+
+.lu3g-gp--fit-contain .lu3g-gp__img {
+	object-fit: contain;
+}
+
+/* Elementi nascosti dal JS (frecce senza Swiper, tasto pausa senza autoplay). */
+.lu3g-gp [hidden] {
+	display: none !important;
+}
+
+/* ------------------------------------------------------------------ Griglia */
+
+.lu3g-gp--grid .lu3g-gp__grid,
+.lu3g-gp--masonry .lu3g-gp__grid {
+	display: grid;
+	grid-template-columns: repeat(var(--gp-cols, 3), minmax(0, 1fr));
+	gap: var(--gp-gap, 12px);
+}
+
+/* Ritaglia / intere: stesso riquadro per tutte. */
+.lu3g-gp--grid:not(.lu3g-gp--mix-span) .lu3g-gp__media {
+	aspect-ratio: var(--gp-box, 1 / 1);
+}
+
+/*
+ * "Verticali su due righe, orizzontali su due colonne": righe alte quanto una colonna (cqw = larghezza del
+ * contenitore), le 9:16 occupano due righe, le 16:9 due colonne; grid-auto-flow: dense riempie i buchi.
+ * Senza unità cqw (browser vecchi) restano celle a proporzione fissa.
+ */
+.lu3g-gp--mix-span .lu3g-gp__grid {
+	grid-auto-flow: dense;
+}
+
+.lu3g-gp--mix-span .lu3g-gp__media {
+	aspect-ratio: 1 / 1;
+}
+
+.lu3g-gp--mix-span .is-landscape .lu3g-gp__media {
+	aspect-ratio: 2 / 1;
+}
+
+.lu3g-gp--mix-span .is-portrait .lu3g-gp__media {
+	aspect-ratio: 1 / 2;
+}
+
+.lu3g-gp--mix-span:not(.is-1col) .is-landscape {
+	grid-column: span 2;
+}
+
+.lu3g-gp--mix-span:not(.is-1col) .is-portrait {
+	grid-row: span 2;
+}
+
+@supports (width: 1cqw) {
+	.lu3g-gp--mix-span .lu3g-gp__grid {
+		grid-auto-rows: calc((100cqw - (var(--gp-cols, 3) - 1) * var(--gp-gap, 12px)) / var(--gp-cols, 3));
+	}
+
+	.lu3g-gp--mix-span .lu3g-gp__item {
+		display: flex;
+		flex-direction: column;
+	}
+
+	.lu3g-gp--mix-span .lu3g-gp__item .lu3g-gp__media {
+		flex: 1 1 auto;
+		min-height: 0;
+		aspect-ratio: auto;
+	}
+
+	/* Una colonna sola: ogni foto con la sua proporzione. */
+	.lu3g-gp--mix-span.is-1col .lu3g-gp__grid {
+		grid-auto-rows: auto;
+	}
+
+	.lu3g-gp--mix-span.is-1col .lu3g-gp__item .lu3g-gp__media {
+		aspect-ratio: var(--gp-r, 1);
+	}
+}
+
+/* ------------------------------------------------------------------ Masonry */
+
+/* Senza JS: colonne CSS (ordine dall'alto in basso). Con JS (is-js): colonne flex, ogni foto nella più corta. */
+.lu3g-gp--masonry:not(.is-js) .lu3g-gp__grid {
+	display: block;
+	columns: var(--gp-cols, 3);
+	column-gap: var(--gp-gap, 12px);
+}
+
+.lu3g-gp--masonry:not(.is-js) .lu3g-gp__item {
+	break-inside: avoid;
+	margin-bottom: var(--gp-gap, 12px);
+}
+
+.lu3g-gp--masonry.is-js .lu3g-gp__grid {
+	display: flex;
+	align-items: flex-start;
+	gap: var(--gp-gap, 12px);
+}
+
+.lu3g-gp__col {
+	display: flex;
+	flex: 1 1 0;
+	flex-direction: column;
+	gap: var(--gp-gap, 12px);
+	min-width: 0;
+}
+
+.lu3g-gp--masonry .lu3g-gp__media {
+	aspect-ratio: var(--gp-r, 1); /* spazio riservato prima del caricamento */
+}
+
+/* ------------------------------------------------------------------ Carosello */
+
+.lu3g-gp__carousel {
+	position: relative;
+}
+
+.lu3g-gp__swiper {
+	overflow: hidden;
+}
+
+.lu3g-gp__swiper .swiper-wrapper {
+	display: flex;
+}
+
+/* Prima che Swiper parta (o se non c'è): slide affiancate con lo spazio, scorrimento a mano. */
+.lu3g-gp__swiper:not(.swiper-initialized):not(.swiper-container-initialized) .swiper-wrapper {
+	gap: var(--gp-gap, 12px);
+}
+
+.lu3g-gp__swiper.is-noswiper {
+	overflow-x: auto;
+	scroll-snap-type: x mandatory;
+	scrollbar-width: none;
+}
+
+.lu3g-gp__swiper.is-noswiper .swiper-slide {
+	scroll-snap-align: start;
+}
+
+.lu3g-gp--carousel .swiper-slide {
+	flex: 0 0 auto;
+	height: auto;
+}
+
+/* Stessa altezza, larghezza secondo la foto: la slide è larga quanto la foto alla sua proporzione. */
+.lu3g-gp--mix-height .swiper-slide.lu3g-gp__slide {
+	width: auto;
+	max-width: 100%;
+}
+
+.lu3g-gp--mix-height .lu3g-gp__media {
+	height: var(--gp-h, 420px);
+	aspect-ratio: var(--gp-r, 1);
+	max-width: 100cqw;
+}
+
+/* Stessa proporzione: larghezza della slide data da Swiper (prima dell'avvio da --gp-spv). */
+.lu3g-gp--mix-ratio .swiper-slide.lu3g-gp__slide {
+	width: calc((100% - (var(--gp-spv, 3) - 1) * var(--gp-gap, 12px)) / var(--gp-spv, 3));
+}
+
+.lu3g-gp--mix-ratio .lu3g-gp__media {
+	aspect-ratio: var(--gp-box, 1 / 1);
+}
+
+/* ------------------------------------------------------------------ Frecce, puntini, pausa */
+
+.lu3g-gp__arrow {
+	position: absolute;
+	top: 50%;
+	z-index: 3;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: var(--gp-arrow, 44px);
+	height: var(--gp-arrow, 44px);
+	margin: calc(var(--gp-arrow, 44px) / -2) 0 0;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: var(--gp-arrow-bg, rgba(255, 255, 255, 0.92));
+	color: var(--gp-arrow-color, #111);
+	box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14);
+	cursor: pointer;
+}
+
+.lu3g-gp__arrow:hover,
+.lu3g-gp__arrow:focus-visible {
+	background: var(--gp-arrow-bg-h, var(--gp-arrow-bg, #fff));
+	color: var(--gp-arrow-color-h, var(--gp-arrow-color, #111));
+}
+
+.lu3g-gp__arrow:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
+}
+
+.lu3g-gp__arrow svg {
+	width: 45%;
+	height: 45%;
+}
+
+.lu3g-gp__arrow--prev {
+	left: 12px;
+}
+
+.lu3g-gp__arrow--next {
+	right: 12px;
+}
+
+.lu3g-gp__arrow--next svg {
+	transform: scaleX(-1);
+}
+
+.lu3g-gp__arrow.swiper-button-disabled,
+.lu3g-gp__arrow[disabled] {
+	opacity: 0;
+	pointer-events: none;
+}
+
+.lu3g-gp__dots {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 8px;
+	margin-top: 14px;
+}
+
+.lu3g-gp__dots .swiper-pagination-bullet {
+	width: var(--gp-dot-size, 8px);
+	height: var(--gp-dot-size, 8px);
+	margin: 0 !important; /* Swiper aggiunge un margine suo */
+	border-radius: 50%;
+	background: var(--gp-dot, #c9c4b8);
+	opacity: 1;
+	cursor: pointer;
+}
+
+.lu3g-gp__dots .swiper-pagination-bullet-active {
+	background: var(--gp-dot-active, #111);
+}
+
+.lu3g-gp__pause {
+	position: absolute;
+	right: 10px;
+	bottom: 10px;
+	z-index: 3;
+	width: 32px;
+	height: 32px;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: rgba(17, 17, 17, 0.7);
+	cursor: pointer;
+}
+
+.lu3g-gp__dots ~ .lu3g-gp__pause {
+	bottom: calc(10px + var(--gp-dot-size, 8px) + 14px);
+}
+
+.lu3g-gp__pause span {
+	display: block;
+	width: 10px;
+	height: 12px;
+	margin: auto;
+	border-right: 3px solid #fff;
+	border-left: 3px solid #fff;
+}
+
+.lu3g-gp__pause[aria-pressed="true"] span {
+	width: 0;
+	height: 0;
+	border-width: 6px 0 6px 10px;
+	border-style: solid;
+	border-color: transparent transparent transparent #fff;
+	margin-left: 12px;
+}
+
+.lu3g-gp__pause:focus-visible {
+	outline: 2px solid #111;
+	outline-offset: 2px;
+}
+
+/* ------------------------------------------------------------------ Principale + miniature */
+
+.lu3g-gp__product {
+	display: grid;
+	gap: var(--gp-thumb-gap, 10px);
+}
+
+.lu3g-gp__stage {
+	position: relative;
+	overflow: hidden;
+	aspect-ratio: var(--gp-stage, 1 / 1);
+	border-radius: var(--gp-radius, 0);
+	background: var(--gp-bg, #f4f2ee);
+	touch-action: pan-y;
+}
+
+/* Il riquadro si adatta alla foto attiva (il JS aggiorna --gp-cur e anima il cambio di altezza). */
+.lu3g-gp--mix-adapt .lu3g-gp__stage {
+	aspect-ratio: var(--gp-cur, 1);
+}
+
+.lu3g-gp__frame {
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	opacity: 0;
+	visibility: hidden;
+}
+
+.lu3g-gp__frame.is-active,
+.lu3g-gp__frame.is-leaving {
+	visibility: visible;
+}
+
+.lu3g-gp__frame.is-active {
+	z-index: 2;
+	opacity: 1;
+}
+
+.lu3g-gp__frame .lu3g-gp__media {
+	width: 100%;
+	height: 100%;
+	border-radius: 0;
+	background: transparent;
+}
+
+.lu3g-gp__blur {
+	position: absolute;
+	inset: -40px;
+	z-index: 0;
+	background-position: center;
+	background-size: cover;
+	filter: blur(28px) saturate(1.15);
+	opacity: 0;
+}
+
+.lu3g-gp__blur.is-active {
+	opacity: 0.55;
+}
+
+.lu3g-gp__count {
+	position: absolute;
+	top: 12px;
+	right: 12px;
+	z-index: 3;
+	padding: 4px 10px;
+	border-radius: 99px;
+	background: rgba(17, 17, 17, 0.7);
+	color: #fff;
+	font-size: 12px;
+	line-height: 1.4;
+	font-variant-numeric: tabular-nums;
+}
+
+.lu3g-gp__thumbs {
+	display: flex;
+	gap: var(--gp-thumb-gap, 10px);
+	overflow: auto;
+	scrollbar-width: thin;
+	scroll-behavior: smooth;
+	padding: 2px;
+}
+
+.lu3g-gp__thumbs-wrap {
+	position: relative;
+	min-width: 0;
+}
+
+.lu3g-gp__thumb {
+	flex: 0 0 auto;
+	width: var(--gp-thumb, 80px);
+	height: auto;
+	aspect-ratio: var(--gp-thumb-ratio, 1 / 1);
+	padding: 0;
+	overflow: hidden;
+	border: 2px solid transparent;
+	border-radius: var(--gp-thumb-radius, 6px);
+	background: var(--gp-bg, #f4f2ee);
+	opacity: var(--gp-thumb-op, 0.6);
+	cursor: pointer;
+}
+
+.lu3g-gp__thumb:hover,
+.lu3g-gp__thumb.is-active {
+	opacity: 1;
+}
+
+.lu3g-gp__thumb.is-active {
+	border-color: var(--gp-thumb-active, #111);
+}
+
+.lu3g-gp__thumb:focus-visible {
+	outline: 2px solid var(--gp-thumb-active, #111);
+	outline-offset: 2px;
+}
+
+.lu3g-gp .lu3g-gp__thumb-img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	object-fit: cover;
+}
+
+/* Miniature di lato (da tablet in su): la colonna è alta quanto la foto e scorre se le miniature sono tante. */
+@media (min-width: 768px) {
+	.lu3g-gp--thumbs-left .lu3g-gp__product {
+		grid-template-columns: var(--gp-thumb, 80px) minmax(0, 1fr);
+	}
+
+	.lu3g-gp--thumbs-right .lu3g-gp__product {
+		grid-template-columns: minmax(0, 1fr) var(--gp-thumb, 80px);
+	}
+
+	.lu3g-gp--thumbs-left .lu3g-gp__thumbs-wrap {
+		order: -1;
+	}
+
+	/* height 0 + min-height 100%: la colonna non allunga la riga, prende l'altezza della foto grande. */
+	.lu3g-gp--thumbs-left .lu3g-gp__thumbs-wrap,
+	.lu3g-gp--thumbs-right .lu3g-gp__thumbs-wrap {
+		height: 0;
+		min-height: 100%;
+	}
+
+	.lu3g-gp--thumbs-left .lu3g-gp__thumbs,
+	.lu3g-gp--thumbs-right .lu3g-gp__thumbs {
+		flex-direction: column;
+		height: 100%;
+	}
+
+	.lu3g-gp--thumbs-left .lu3g-gp__thumb,
+	.lu3g-gp--thumbs-right .lu3g-gp__thumb {
+		width: 100%;
+	}
+}
+
+/* Frecce sulla colonna/fila delle miniature: più piccole, a metà altezza. */
+.lu3g-gp__arrow--thumbs {
+	--gp-arrow: 32px;
+}
+
+.lu3g-gp__arrow--thumbs.lu3g-gp__arrow--prev {
+	left: 6px;
+}
+
+.lu3g-gp__arrow--thumbs.lu3g-gp__arrow--next {
+	right: 6px;
+}
+
+/* ------------------------------------------------------------------ Hover: zoom, overlay, bianco e nero */
+
+.lu3g-gp__overlay {
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: var(--gp-ov, rgba(17, 17, 17, 0.42));
+	color: var(--gp-ov-icon, #fff);
+	opacity: 0;
+	pointer-events: none;
+}
+
+.lu3g-gp__icon {
+	width: var(--gp-ov-size, 40px);
+	height: var(--gp-ov-size, 40px);
+}
+
+.lu3g-gp__media:focus-visible .lu3g-gp__overlay {
+	opacity: 1;
+}
+
+/*
+ * Bianco e nero → colori: un velo con backdrop-filter grayscale sopra la foto, che sparisce (opacity) al passaggio
+ * del mouse. Solo dove c'è il mouse: sui telefoni le foto restano a colori.
+ */
+@media (hover: hover) {
+	.lu3g-gp--h-gray .lu3g-gp__media::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		z-index: 1;
+		-webkit-backdrop-filter: grayscale(1);
+		backdrop-filter: grayscale(1);
+		pointer-events: none;
+	}
+
+	.lu3g-gp--h-gray .lu3g-gp__media:hover::after,
+	.lu3g-gp--h-gray .lu3g-gp__media:focus-visible::after {
+		opacity: 0;
+	}
+
+	.lu3g-gp--h-zoom .lu3g-gp__media:hover .lu3g-gp__img {
+		transform: scale(var(--gp-zoom, 1.06));
+	}
+
+	.lu3g-gp__media:hover .lu3g-gp__overlay {
+		opacity: 1;
+	}
+}
+
+/* ------------------------------------------------------------------ Didascalie */
+
+.lu3g-gp__caption {
+	display: block;
+	color: var(--gp-cap-color, inherit);
+	font-size: 0.875em;
+	line-height: 1.4;
+}
+
+figcaption.lu3g-gp__caption {
+	margin-top: 8px;
+	background: var(--gp-cap-bg, transparent);
+}
+
+.lu3g-gp--cap-overlay .lu3g-gp__media .lu3g-gp__caption,
+.lu3g-gp--cap-hover .lu3g-gp__media .lu3g-gp__caption,
+.lu3g-gp--cap-below .lu3g-gp__frame .lu3g-gp__caption {
+	position: absolute;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	z-index: 2;
+	padding: 24px 12px 10px;
+	background: var(--gp-cap-bg, linear-gradient(transparent, rgba(0, 0, 0, 0.62)));
+	color: var(--gp-cap-color, #fff);
+}
+
+.lu3g-gp--cap-hover .lu3g-gp__media .lu3g-gp__caption {
+	opacity: 0;
+}
+
+.lu3g-gp--cap-hover .lu3g-gp__media:hover .lu3g-gp__caption,
+.lu3g-gp--cap-hover .lu3g-gp__media:focus-visible .lu3g-gp__caption {
+	opacity: 1;
+}
+
+/* Sui telefoni non c'è hover: la didascalia "al passaggio del mouse" resta visibile. */
+@media (hover: none) {
+	.lu3g-gp--cap-hover .lu3g-gp__media .lu3g-gp__caption {
+		opacity: 1;
+	}
+}
+
+/* ------------------------------------------------------------------ Movimento (solo se il visitatore non l'ha ridotto) */
+
+@media (prefers-reduced-motion: no-preference) {
+	.lu3g-gp .lu3g-gp__img {
+		transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+	}
+
+	.lu3g-gp__overlay,
+	.lu3g-gp--h-gray .lu3g-gp__media::after,
+	.lu3g-gp--cap-hover .lu3g-gp__media .lu3g-gp__caption,
+	.lu3g-gp__thumb,
+	.lu3g-gp__arrow {
+		transition: opacity 0.35s ease, transform 0.35s ease, background-color 0.2s ease, color 0.2s ease;
+	}
+
+	.lu3g-gp__overlay .lu3g-gp__icon {
+		transform: scale(0.8);
+		transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+	}
+
+	.lu3g-gp__media:hover .lu3g-gp__overlay .lu3g-gp__icon,
+	.lu3g-gp__media:focus-visible .lu3g-gp__overlay .lu3g-gp__icon {
+		transform: none;
+	}
+
+	.lu3g-gp--cap-hover .lu3g-gp__media .lu3g-gp__caption {
+		transform: translateY(6px);
+	}
+
+	.lu3g-gp--cap-hover .lu3g-gp__media:hover .lu3g-gp__caption,
+	.lu3g-gp--cap-hover .lu3g-gp__media:focus-visible .lu3g-gp__caption {
+		transform: none;
+	}
+
+	/* Principale + miniature: dissolvenza, dissolvenza con zoom; lo scorrimento lo anima il JS. */
+	.lu3g-gp--tr-fade .lu3g-gp__frame,
+	.lu3g-gp--tr-zoom .lu3g-gp__frame,
+	.lu3g-gp__blur {
+		transition: opacity var(--gp-speed, 450ms) ease, transform var(--gp-speed, 450ms) cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0s linear var(--gp-speed, 450ms);
+	}
+
+	.lu3g-gp--tr-fade .lu3g-gp__frame.is-active,
+	.lu3g-gp--tr-zoom .lu3g-gp__frame.is-active {
+		transition-delay: 0s;
+	}
+
+	.lu3g-gp--tr-zoom .lu3g-gp__frame:not(.is-active) {
+		transform: scale(1.05);
+	}
+
+	/* Entrata allo scroll: il JS mette data-gp-enter sugli elementi e is-in quando entrano nello schermo. */
+	.lu3g-gp.is-enter-ready [data-gp-enter] {
+		opacity: 0;
+		transition: opacity var(--gp-enter-dur, 700ms) ease, transform var(--gp-enter-dur, 700ms) cubic-bezier(0.2, 0.7, 0.2, 1);
+		transition-delay: var(--gp-d, 0ms);
+	}
+
+	.lu3g-gp--enter-fade-up.is-enter-ready [data-gp-enter] {
+		transform: translateY(28px);
+	}
+
+	.lu3g-gp--enter-zoom.is-enter-ready [data-gp-enter] {
+		transform: scale(0.9);
+	}
+
+	.lu3g-gp.is-enter-ready [data-gp-enter].is-in {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+/* ------------------------------------------------------------------ Editor e stato vuoto */
+
+.lu3g-gp-notice {
+	margin-bottom: 12px;
+	padding: 10px 14px;
+	border-left: 3px solid #111;
+	background: #f4f2ee;
+	color: #333;
+	font: 13px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* Campo vuoto con "Nascondi il widget": sparisce anche il contenitore di Elementor (con i suoi margini). */
+.elementor-widget-lu3g-gallery-prodotti:has(.lu3g-gp-empty) {
+	display: none;
+}

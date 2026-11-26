@@ -1,0 +1,172 @@
+/**
+ * LU3G Gallery Prodotti — lightbox.
+ *
+ * Un solo elemento in fondo alla pagina (classe lu3g-gp-lb, mai "elementor"), condiviso da tutti i widget.
+ * Colori da Stile → Lightbox, passati dal JS come --gp-lb-bg e --gp-lb-color.
+ */
+
+.lu3g-gp-lb {
+	position: fixed;
+	inset: 0;
+	z-index: 999999;
+	display: grid;
+	grid-template-rows: auto minmax(0, 1fr) auto;
+	background: var(--gp-lb-bg, rgba(12, 12, 12, 0.94));
+	color: var(--gp-lb-color, #fff);
+	font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+	-webkit-user-select: none;
+	user-select: none;
+}
+
+.lu3g-gp-lb[hidden] {
+	display: none;
+}
+
+.lu3g-gp-lb__bar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 12px 16px;
+}
+
+.lu3g-gp-lb__count {
+	font-variant-numeric: tabular-nums;
+	opacity: 0.8;
+}
+
+.lu3g-gp-lb__btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 44px;
+	height: 44px;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: rgba(255, 255, 255, 0.1);
+	color: inherit;
+	cursor: pointer;
+}
+
+.lu3g-gp-lb__btn:hover {
+	background: rgba(255, 255, 255, 0.2);
+}
+
+.lu3g-gp-lb__btn:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
+}
+
+.lu3g-gp-lb__btn svg {
+	width: 22px;
+	height: 22px;
+}
+
+.lu3g-gp-lb__stage {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 0;
+	padding: 0 64px;
+	touch-action: none; /* lo swipe lo gestisce il JS */
+}
+
+.lu3g-gp-lb__fig {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+}
+
+.lu3g-gp-lb .lu3g-gp-lb__img {
+	display: block;
+	width: auto;
+	height: auto;
+	max-width: 100%;
+	max-height: 100%;
+	object-fit: contain; /* 16:9, 9:16, 1:1: sempre intera */
+	border-radius: 0;
+	box-shadow: none;
+}
+
+.lu3g-gp-lb__nav {
+	position: absolute;
+	top: 50%;
+	margin-top: -22px;
+}
+
+.lu3g-gp-lb__nav--prev {
+	left: 12px;
+}
+
+.lu3g-gp-lb__nav--next {
+	right: 12px;
+}
+
+.lu3g-gp-lb__nav--next svg {
+	transform: scaleX(-1);
+}
+
+.lu3g-gp-lb.is-single .lu3g-gp-lb__nav,
+.lu3g-gp-lb.is-single .lu3g-gp-lb__count {
+	display: none;
+}
+
+.lu3g-gp-lb__caption {
+	min-height: 1.5em;
+	max-width: 900px;
+	margin: 0 auto;
+	padding: 12px 16px 20px;
+	text-align: center;
+	opacity: 0.9;
+}
+
+.lu3g-gp-lb__caption:empty {
+	padding-top: 0;
+}
+
+/* Su mobile si naviga con lo swipe: frecce più piccole sopra la foto. */
+@media (max-width: 767px) {
+	.lu3g-gp-lb__stage {
+		padding: 0;
+	}
+
+	.lu3g-gp-lb__nav {
+		width: 38px;
+		height: 38px;
+		background: rgba(0, 0, 0, 0.35);
+	}
+
+	.lu3g-gp-lb__nav--prev {
+		left: 6px;
+	}
+
+	.lu3g-gp-lb__nav--next {
+		right: 6px;
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.lu3g-gp-lb {
+		animation: lu3g-gp-lb-in 0.25s ease;
+	}
+
+	.lu3g-gp-lb__img {
+		transition: opacity 0.25s ease, transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+	}
+
+	.lu3g-gp-lb.is-loading .lu3g-gp-lb__img {
+		opacity: 0;
+		transform: scale(0.98);
+	}
+
+	@keyframes lu3g-gp-lb-in {
+		from {
+			opacity: 0;
+		}
+	}
+}

@@ -1,0 +1,727 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the LU3G Gallery Prodotti package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: LU3G Gallery Prodotti 1.0.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-26 16:15+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: includes/class-dependencies.php:35
+msgid "LU3G Gallery Prodotti richiede Elementor attivo."
+msgstr ""
+
+#: includes/class-dependencies.php:38
+#, php-format
+msgid ""
+"LU3G Gallery Prodotti richiede Elementor %s o successivo: aggiorna Elementor."
+msgstr ""
+
+#: includes/class-dependencies.php:41
+msgid ""
+"LU3G Gallery Prodotti richiede JetEngine attivo: le immagini arrivano da un "
+"suo campo Gallery."
+msgstr ""
+
+#: includes/class-plugin.php:76
+msgid "Chiudi"
+msgstr ""
+
+#: includes/class-plugin.php:77 includes/widgets/class-gallery-widget.php:1509
+msgid "Immagine precedente"
+msgstr ""
+
+#: includes/class-plugin.php:78 includes/widgets/class-gallery-widget.php:1510
+msgid "Immagine successiva"
+msgstr ""
+
+#: includes/class-plugin.php:79 includes/widgets/class-gallery-widget.php:1351
+msgid "Galleria immagini"
+msgstr ""
+
+#: includes/class-plugin.php:81
+#, php-format
+msgid "%1$s di %2$s"
+msgstr ""
+
+#: includes/class-plugin.php:82 includes/widgets/class-gallery-widget.php:1444
+msgid "Metti in pausa lo scorrimento"
+msgstr ""
+
+#: includes/class-plugin.php:83
+msgid "Riprendi lo scorrimento"
+msgstr ""
+
+#: includes/class-fields.php:88
+msgid "— Scegli un campo Gallery —"
+msgstr ""
+
+#: includes/class-fields.php:90
+#, php-format
+msgid "pagina opzioni %s"
+msgstr ""
+
+#: includes/class-fields.php:98
+msgid "— Scegli la pagina opzioni —"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:39
+msgid "Gallery Prodotti"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:83
+msgid "(quadrata)"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:96
+#: includes/widgets/class-gallery-widget.php:966
+msgid "Centro"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:97
+msgid "In alto"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:98
+msgid "In basso"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:99
+#: includes/widgets/class-gallery-widget.php:496
+msgid "A sinistra"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:100
+#: includes/widgets/class-gallery-widget.php:497
+msgid "A destra"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:125
+msgid "Sorgente"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:131
+msgid "Campo Gallery di JetEngine"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:141
+msgid "Oppure scrivi il nome del meta field"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:144
+msgid ""
+"Se compilato vale questo. Per una pagina opzioni puoi scrivere pagina::campo."
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:154
+msgid ""
+"Non ho trovato campi Gallery in JetEngine: scrivi il nome del campo qui "
+"sopra."
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:162
+msgid "Prendi le immagini da"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:166
+msgid "Post corrente (anche nei Listing Grid)"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:167
+msgid "Un post specifico (ID)"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:168
+msgid "Pagina opzioni di JetEngine"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:175
+msgid "ID del post"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:184
+msgid "Pagina opzioni"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:194
+msgid "Se il campo è vuoto"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:199
+msgid "Nascondi il widget"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:200
+msgid "Mostra l'immagine in evidenza"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:201
+msgid "Mostra un segnaposto (solo nell'editor)"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:208
+msgid "Numero massimo di immagini"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:212
+msgid "0 = tutte."
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:218
+msgid "Ordine"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:222
+msgid "Come nel backend"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:223
+msgid "Casuale"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:230
+msgid "Escludi la prima immagine"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:233
+msgid "Utile se la prima è già mostrata come immagine in evidenza."
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:240
+#: includes/widgets/class-gallery-widget.php:245
+msgid "Layout"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:249
+msgid "Griglia"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:250
+msgid "Masonry"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:251
+msgid "Carosello / slider"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:252
+msgid "Immagine principale + miniature"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:261
+msgid "Colonne"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:275
+#: includes/widgets/class-gallery-widget.php:312
+#: includes/widgets/class-gallery-widget.php:445
+msgid "Formati misti (16:9, 9:16…)"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:279
+msgid "Ritaglia tutte alla stessa proporzione"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:280
+msgid "Mostrale intere nello stesso riquadro"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:281
+msgid "Verticali su due righe, orizzontali su due colonne"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:283
+msgid ""
+"Con \"due righe / due colonne\" le celle si incastrano da sole, senza buchi."
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:291
+msgid ""
+"Il masonry tiene la proporzione originale di ogni foto e le dispone per "
+"righe, nella colonna più corta."
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:299
+msgid "Spazio tra le immagini"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:317
+msgid "Stessa altezza, larghezza secondo la foto"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:318
+msgid "Stessa proporzione per tutte le slide"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:326
+msgid "Altezza delle slide"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:346
+msgid "Slide visibili"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:363
+msgid "Foto nella slide"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:367
+msgid "Ritagliata per riempire"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:368
+msgid "Intera, con lo sfondo ai lati"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:379
+msgid "Frecce"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:389
+msgid "Puntini"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:399
+msgid "Ciclo continuo"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:408
+msgid "Scorrimento automatico"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:411
+msgid "Si ferma al passaggio del mouse e col focus; compare un tasto pausa."
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:418
+msgid "Intervallo (ms)"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:432
+msgid "Durata della transizione (ms)"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:450
+msgid "Riquadro fisso, foto intera"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:451
+msgid "Il riquadro si adatta alla foto"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:452
+msgid "Riquadro fisso, foto ritagliata"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:454
+msgid "Con il riquadro fisso una foto verticale non allunga la pagina."
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:461
+msgid "Proporzione del riquadro"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:475
+msgid "Spazio intorno alla foto"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:479
+msgid "Colore di sfondo (tab Stile)"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:480
+msgid "La foto stessa, sfocata"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:491
+#: includes/widgets/class-gallery-widget.php:1081
+#: includes/widgets/class-gallery-widget.php:1473
+msgid "Miniature"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:495
+msgid "Sotto"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:498
+#: includes/widgets/class-gallery-widget.php:654
+#: includes/widgets/class-gallery-widget.php:690
+#: includes/widgets/class-gallery-widget.php:766
+msgid "Nessuna"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:500
+msgid ""
+"Di lato da tablet in su; su mobile vanno sotto. Per la scheda prodotto "
+"classica (foto grande e miniature grandi accanto): \"A destra\" + Stile → "
+"Miniature, larghezza in % e proporzione 3:4."
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:507
+msgid "Frecce sulle miniature"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:510
+msgid ""
+"Passano alla foto precedente/successiva; la colonna delle miniature segue."
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:520
+msgid "Passaggio tra le immagini"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:524
+#: includes/widgets/class-gallery-widget.php:691
+msgid "Dissolvenza"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:525
+msgid "Scorrimento"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:526
+msgid "Dissolvenza con zoom"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:534
+msgid "Durata del passaggio (ms)"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:546
+msgid "Frecce sulla foto principale"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:556
+msgid "Contatore (2 / 6)"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:566
+#: includes/widgets/class-gallery-widget.php:831
+msgid "Immagini"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:580
+msgid "Misura delle miniature"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:589
+msgid "Proporzione"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:629
+msgid "Punto da tenere quando si ritaglia"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:634
+msgid "Per i prodotti fotografati dall'alto o dal basso."
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:640
+msgid "Prima immagine senza lazy load"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:643
+msgid ""
+"Attivalo se la gallery è in cima alla pagina (sopra la piega): la prima foto "
+"si carica subito."
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:649
+#: includes/widgets/class-gallery-widget.php:669
+msgid "Didascalia"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:655
+msgid "Sotto la foto"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:656
+msgid "Sopra la foto, in basso"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:657
+msgid "Sopra la foto, al passaggio del mouse"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:664
+msgid "Testo della didascalia"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:668
+msgid "Didascalia, se manca il testo alternativo"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:670
+msgid "Titolo"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:671
+msgid "Testo alternativo"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:672
+msgid "Descrizione"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:674
+msgid ""
+"Vale anche per la lightbox. Sono i campi dell'immagine nella Libreria media."
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:681
+msgid "Animazioni"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:686
+msgid "Entrata allo scroll"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:692
+msgid "Dissolvenza dal basso"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:693
+#: includes/widgets/class-gallery-widget.php:742
+msgid "Zoom"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:700
+msgid "Durata (ms)"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:712
+msgid "Cascata: ritardo tra una foto e l'altra (ms)"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:723
+msgid "Ritardo iniziale (ms)"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:734
+msgid "Al passaggio del mouse"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:751
+msgid "Overlay colorato con icona"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:759
+msgid "Icona"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:763
+msgid "Lente"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:764
+msgid "Più"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:765
+msgid "Espandi"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:774
+msgid "Da bianco e nero a colori"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:783
+msgid ""
+"Con \"Riduci movimento\" attivo sul dispositivo del visitatore le animazioni "
+"non partono e le foto compaiono subito."
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:791
+#: includes/widgets/class-gallery-widget.php:1161
+msgid "Lightbox"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:795
+msgid "Apri le foto a schermo intero"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:799
+msgid ""
+"Lightbox di LU3G: tastiera (frecce, Esc), swipe su mobile. Quella di "
+"Elementor sulle foto del widget viene spenta."
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:805
+msgid "Didascalia nella lightbox"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:815
+msgid "Contatore"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:838
+#: includes/widgets/class-gallery-widget.php:1125
+msgid "Arrotondamento"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:861
+msgid "Sfondo dietro le foto intere"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:863
+msgid ""
+"Si vede ai lati quando una foto è mostrata intera in un riquadro di "
+"proporzione diversa."
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:874
+msgid "Hover e overlay"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:881
+msgid "Quanto ingrandire"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:898
+msgid "Colore overlay"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:906
+msgid "Colore icona"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:914
+msgid "Dimensione icona"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:927
+msgid "Didascalie"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:942
+msgid "Colore testo"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:950
+#: includes/widgets/class-gallery-widget.php:1170
+msgid "Sfondo"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:958
+msgid "Allineamento"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:962
+msgid "Sinistra"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:970
+msgid "Destra"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:980
+msgid "Spaziatura interna"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:993
+msgid "Frecce e puntini"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:1001
+msgid "Dimensione frecce"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:1008
+msgid "Normale"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:1012
+#: includes/widgets/class-gallery-widget.php:1030
+msgid "Colore freccia"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:1020
+#: includes/widgets/class-gallery-widget.php:1038
+msgid "Sfondo freccia"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:1026
+msgid "Hover"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:1048
+msgid "Colore puntini"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:1058
+msgid "Colore puntino attivo"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:1067
+msgid "Dimensione puntini"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:1092
+msgid "Larghezza"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:1099
+msgid ""
+"Miniature di lato: larghezza della colonna (in % rispetto al widget). Sotto: "
+"larghezza di ogni miniatura."
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:1106
+msgid "Proporzione delle miniature"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:1116
+msgid "Spazio tra le miniature"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:1134
+msgid "Opacità delle miniature non attive"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:1149
+msgid "Bordo della miniatura attiva"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:1178
+msgid "Testi e pulsanti"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:1224
+msgid ""
+"Gallery Prodotti: scegli il campo Gallery di JetEngine (Contenuto → "
+"Sorgente)."
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:1227
+#, php-format
+msgid "Gallery Prodotti: il campo \"%s\" è vuoto per questo contenuto."
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:1229
+msgid "Sul sito il widget non si vedrà."
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:1261
+#, php-format
+msgid "Segnaposto %s"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:1391
+#, php-format
+msgid "Apri l'immagine %1$d di %2$d"
+msgstr ""
+
+#: includes/widgets/class-gallery-widget.php:1491
+#, php-format
+msgid "Mostra l'immagine %1$d di %2$d"
+msgstr ""
